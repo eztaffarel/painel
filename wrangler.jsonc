@@ -1,0 +1,9 @@
+{
+  // Site estático do Painel encosta.aê (sem servidor): o Cloudflare só entrega os arquivos da pasta "publico"
+  "name": "painel-encosta",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./publico",
+    "not_found_handling": "404-page"
+  }
+}
