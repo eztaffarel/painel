@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Painel encosta.aê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f4ef;--surface:#fff;--ink:#0b0b0b;--muted:#666a60;--line:#e1e3da;--accent:#b5f52b;--bad:#b42323;--badbg:#fbe3e3;--ok:#17803f;--okbg:#e2f5e8}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--surface:#151615;--ink:#f1f2ec;--muted:#9a9e93;--line:#272926;--bad:#ff8585;--badbg:#3a1414;--ok:#6fdc96;--okbg:#12301d}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.5 'Poppins',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.box{width:100%;max-width:400px}
+.logo{font-weight:700;font-size:28px;letter-spacing:-.6px;text-align:center;margin-bottom:4px}
+.logo i{font-style:normal;background:var(--accent);color:#0b0b0b;border-radius:9px;padding:0 8px;margin-left:2px}
+.tag{text-align:center;color:var(--muted);margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:500;margin:0 0 4px}
+input{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn{width:100%;border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#0b0b0b;margin-top:4px}
+.btn:disabled{opacity:.6;cursor:wait}
+.links{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px;flex-wrap:wrap}
+a{color:var(--ink);font-weight:500}
+.msg{border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+[hidden]{display:none!important}
+.senha{position:relative;margin-bottom:12px}
+.senha input{margin-bottom:0;padding-right:46px}
+.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.olho:hover{color:var(--ink)}
+.olho[aria-pressed="false"] .risco{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">encosta.<i>aê</i></div>
+  <p class="tag">Painel de vendas para revendedores de placas NFC</p>
+
+  <div class="card">
+    <div id="msg" class="msg" hidden role="status"></div>
+
+    <!-- Entrar -->
+    <form id="f-entrar">
+      <h1>Entrar</h1>
+      <p class="sub">Acesse o seu painel.</p>
+      <label for="e-email">E-mail</label>
+      <input id="e-email" type="email" autocomplete="email" required>
+      <label for="e-senha">Senha</label>
+      <div class="senha"><input id="e-senha" type="password" autocomplete="current-password" required><button type="button" class="olho" data-olho="e-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
+      <button class="btn" type="submit">Entrar</button>
+      <div class="links"><a href="#cadastro">Criar conta grátis</a><a href="#esqueci">Esqueci a senha</a></div>
+    </form>
+
+    <!-- Cadastro -->
+    <form id="f-cadastro" hidden>
+      <h1>Criar conta</h1>
+      <p class="sub">7 dias grátis para testar. Não pede cartão.</p>
+      <label for="c-nome">Seu nome</label>
+      <input id="c-nome" autocomplete="name" required>
+      <label for="c-whats">WhatsApp</label>
+      <input id="c-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999">
+      <label for="c-email">E-mail</label>
+      <input id="c-email" type="email" autocomplete="email" required>
+      <label for="c-senha">Senha (mínimo 6 caracteres)</label>
+      <div class="senha"><input id="c-senha" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="olho" data-olho="c-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
+      <button class="btn" type="submit">Criar minha conta</button>
+      <div class="links"><a href="#entrar">Já tenho conta</a></div>
+    </form>
+
+    <!-- Esqueci a senha -->
+    <form id="f-esqueci" hidden>
+      <h1>Recuperar senha</h1>
+      <p class="sub">Enviamos um link para você criar uma senha nova.</p>
+      <label for="r-email">E-mail da conta</label>
+      <input id="r-email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Enviar link</button>
+      <div class="links"><a href="#entrar">Voltar para entrar</a></div>
+    </form>
+
+    <!-- Nova senha (chega pelo link do e-mail) -->
+    <form id="f-nova" hidden>
+      <h1>Criar senha nova</h1>
+      <p class="sub">Digite a nova senha da sua conta.</p>
+      <label for="n-senha">Nova senha (mínimo 6 caracteres)</label>
+      <div class="senha"><input id="n-senha" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="olho" data-olho="n-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
+      <button class="btn" type="submit">Salvar senha</button>
+    </form>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+"use strict";
+const C=window.PAINEL_CONFIG;
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const $=s=>document.querySelector(s);
+const forms={entrar:$("#f-entrar"),cadastro:$("#f-cadastro"),esqueci:$("#f-esqueci"),nova:$("#f-nova")};
+let recovering=false;
+document.querySelectorAll("[data-olho]").forEach(b=>b.addEventListener("click",()=>{
+  const i=document.getElementById(b.dataset.olho);const ver=i.type==="password";
+  i.type=ver?"text":"password";b.setAttribute("aria-pressed",String(ver));b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha");i.focus();
+}));
+
+$("#foot").innerHTML=`Dúvidas? <a href="https://wa.me/55${C.whatsappSuporte}" target="_blank" rel="noopener">Fale no WhatsApp</a>`;
+
+function show(name){
+  Object.entries(forms).forEach(([k,f])=>f.hidden=k!==name);
+  const f=forms[name];const i=f&&f.querySelector("input");if(i)setTimeout(()=>i.focus(),30);
+}
+function msg(t,kind){const m=$("#msg");if(!t){m.hidden=true;return}m.textContent=t;m.className="msg "+(kind||"bad");m.hidden=false}
+function route(){
+  if(recovering)return show("nova");
+  const h=location.hash.replace("#","");
+  show(forms[h]&&h!=="nova"?h:"entrar");
+}
+function busy(form,on){const b=form.querySelector("button[type=submit]");b.disabled=on}
+
+const ERR={
+  "Invalid login credentials":"E-mail ou senha incorretos.",
+  "Email not confirmed":"Confirme seu e-mail antes de entrar. Procure a mensagem na caixa de entrada (e no spam).",
+  "User already registered":"Este e-mail já tem conta. Use \"Entrar\" ou \"Esqueci a senha\".",
+  "Password should be at least 6 characters":"A senha precisa ter pelo menos 6 caracteres."
+};
+const trad=e=>{const t=(e&&e.message)||"";for(const k in ERR)if(t.includes(k))return ERR[k];
+  if(/rate limit|too many/i.test(t))return"Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
+  return"Não deu certo. Confira os dados e tente de novo."};
+
+const base=location.href.replace(/[#?].*$/,"").replace(/[^/]*$/,"");
+
+forms.entrar.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg("");busy(forms.entrar,true);
+  const {error}=await sb.auth.signInWithPassword({email:$("#e-email").value.trim(),password:$("#e-senha").value});
+  busy(forms.entrar,false);
+  if(error)return msg(trad(error));
+  location.href=base+"app.html";
+});
+
+forms.cadastro.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg("");busy(forms.cadastro,true);
+  const email=$("#c-email").value.trim();
+  const {data,error}=await sb.auth.signUp({email,password:$("#c-senha").value,options:{
+    emailRedirectTo:base+"app.html",
+    data:{nome:$("#c-nome").value.trim(),whatsapp:$("#c-whats").value.replace(/\D/g,"")}
+  }});
+  busy(forms.cadastro,false);
+  if(error)return msg(trad(error));
+  if(data&&data.session){location.href=base+"app.html";return}
+  forms.cadastro.reset();show("entrar");$("#e-email").value=email;
+  msg("Conta criada! Enviamos um e-mail de confirmação para "+email+". Clique no link de lá e depois entre aqui.","ok");
+});
+
+forms.esqueci.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg("");busy(forms.esqueci,true);
+  const {error}=await sb.auth.resetPasswordForEmail($("#r-email").value.trim(),{redirectTo:base+"index.html?recuperar=1"});
+  busy(forms.esqueci,false);
+  if(error)return msg(trad(error));
+  msg("Se esse e-mail tiver conta, o link para criar uma senha nova chega em instantes. Confira também o spam.","ok");
+});
+
+forms.nova.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg("");busy(forms.nova,true);
+  const {error}=await sb.auth.updateUser({password:$("#n-senha").value});
+  busy(forms.nova,false);
+  if(error)return msg(trad(error));
+  recovering=false;location.replace(base+"app.html");
+});
+
+sb.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){recovering=true;msg("");show("nova")}});
+window.addEventListener("hashchange",()=>{msg("");route()});
+
+// Já está logado? Vai direto para o painel (menos quando veio redefinir a senha)
+(async()=>{
+  const isRecovery=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).has("recuperar");
+  if(isRecovery){recovering=true;show("nova");
+    const {data}=await sb.auth.getSession();
+    if(!data||!data.session)msg("Este link expirou ou já foi usado. Peça um novo em \"Esqueci a senha\".");
+    return}
+  route();
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session&&!recovering)location.href=base+"app.html";
+})();
+})();
+</script>
+</body>
+</html>
