@@ -30,6 +30,8 @@ a{color:var(--ink);font-weight:500}
 .msg.ok{background:var(--okbg);color:var(--ok)}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 [hidden]{display:none!important}
+.aviso{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--muted)}
+.aviso b{color:var(--ink)}
 .senha{position:relative;margin-bottom:12px}
 .senha input{margin-bottom:0;padding-right:46px}
 .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;display:grid;place-items:center}
@@ -55,12 +57,13 @@ a{color:var(--ink);font-weight:500}
       <div class="senha"><input id="e-senha" type="password" autocomplete="current-password" required><button type="button" class="olho" data-olho="e-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
       <button class="btn" type="submit">Entrar</button>
       <div class="links"><a href="#cadastro">Criar conta grátis</a><a href="#esqueci">Esqueci a senha</a></div>
+      <div class="aviso">💳 <b>Assinou pela Kiwify?</b> <a href="#cadastro">Crie sua conta</a> com o <b>mesmo e-mail da compra</b>, que o acesso já vem liberado.</div>
     </form>
 
     <!-- Cadastro -->
     <form id="f-cadastro" hidden>
       <h1>Criar conta</h1>
-      <p class="sub">7 dias grátis para testar. Não pede cartão.</p>
+      <p class="sub">7 dias grátis para testar. Não pede cartão.<br>Já assinou? Use o mesmo e-mail da compra.</p>
       <label for="c-nome">Seu nome</label>
       <input id="c-nome" autocomplete="name" required>
       <label for="c-whats">WhatsApp</label>
