@@ -4,7 +4,7 @@ window.PAINEL_CONFIG = {
   supabaseKey: "sb_publishable_hppgVwOpfdgJN5CtwFPaig_u7C6F9dd",
 
   // Link da assinatura (Kiwify/Hotmart). Enquanto estiver vazio, o botão "Assinar" abre o WhatsApp.
-  linkAssinatura: "",
+  linkAssinatura: "https://pay.kiwify.com.br/xR0Kj6B",
 
   // Seu WhatsApp para suporte (só números, com DDD)
   whatsappSuporte: "51997401410",
