@@ -86,6 +86,10 @@ function faixaPlano(){
   const estilo='style="margin:0 0 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"';
   if(s.tipo==="teste")el.innerHTML=`<div class="banner" ${estilo}><span><b>Teste grátis:</b> ${s.dias===1?"último dia":"faltam "+s.dias+" dias"}. Assine para não perder o acesso.</span><button class="btn sm pri" data-act="assinar">Assinar · ${esc(C.precoTexto)}</button></div>`;
   else if(!s.ok)el.innerHTML=`<div class="banner" ${estilo}><span><b>${s.tipo==="bloqueado"?"Acesso pausado.":s.tipo==="teste_fim"?"Seu teste grátis terminou.":"Sua assinatura venceu."}</b> Seus dados estão guardados. Assine para voltar a cadastrar e editar.</span><button class="btn sm pri" data-act="assinar">Assinar · ${esc(C.precoTexto)}</button></div>`;
+  else if(s.tipo==="admin"){
+    el.innerHTML=`<div class="banner" ${estilo}><span><b>Pedidos do site</b> <span id="novosPed"></span></span><a class="btn sm pri" href="pedidos.html">Ver pedidos</a></div>`;
+    sb.from("pedidos_site").select("id",{count:"exact",head:true}).eq("status","novo").then(({count})=>{const n=document.getElementById("novosPed");if(n)n.textContent=count?`· ${count} novo${count===1?"":"s"} esperando resposta`:"· nenhum novo"});
+  }
   else el.innerHTML="";
 }
 

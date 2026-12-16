@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedidos do site · encosta.aê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f4ef;--s:#fff;--ink:#0b0b0b;--mu:#666a60;--li:#e1e3da;--ac:#b5f52b}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--s:#151615;--ink:#f1f2ec;--mu:#9a9e93;--li:#272926}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Poppins',system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:26px;letter-spacing:-.6px}
+.mu{color:var(--mu)}
+a{color:inherit}
+.btn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-block}
+.btn.ac{background:var(--ac);color:#0b0b0b}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{border:1px solid var(--li);background:var(--s);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.filtros button.on{background:var(--ac);color:#0b0b0b;border-color:var(--ac);font-weight:700}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.resumo div{background:var(--s);border-radius:16px;padding:14px}
+.resumo b{display:block;font-size:22px}
+.card{background:var(--s);border-radius:18px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.card h3{margin:0;font-size:16px}
+.card .itens{margin:8px 0 0;padding-left:18px}
+.card .acoes{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--li);background:var(--s);color:var(--ink)}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--li)}
+.st.novo{background:var(--ac);color:#0b0b0b}
+.msg{background:var(--s);border-radius:18px;padding:30px;text-align:center}
+@media (max-width:700px){.resumo{grid-template-columns:repeat(2,1fr)}.card{grid-template-columns:1fr}.card .acoes{align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Pedidos do site</h1><div class="mu">Quem montou a sacolinha em encostaae.com/plaquinhas</div></div>
+    <div><a class="btn" href="app.html">← Voltar ao painel</a> <button class="btn ac" id="csv">Baixar planilha (CSV)</button></div>
+  </div>
+  <div id="corpo"><div class="msg mu">Carregando…</div></div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const C=window.PAINEL_CONFIG;const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ST=["novo","em contato","fechado","perdido"];
+let todos=[],filtro="todos";
+const fone=z=>{const d=String(z).replace(/\D/g,"");return d.length>=10?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:z};
+function render(){
+  const c=document.getElementById("corpo");
+  const lista=filtro==="todos"?todos:todos.filter(p=>p.status===filtro);
+  const n=s=>todos.filter(p=>p.status===s).length;
+  c.innerHTML=`<div class="resumo"><div><span class="mu">Novos</span><b>${n("novo")}</b></div><div><span class="mu">Em contato</span><b>${n("em contato")}</b></div><div><span class="mu">Fechados</span><b>${n("fechado")}</b></div><div><span class="mu">Total de contatos</span><b>${todos.length}</b></div></div>
+  <div class="filtros">${["todos",...ST].map(s=>`<button data-f="${s}" class="${filtro===s?"on":""}">${s[0].toUpperCase()+s.slice(1)}</button>`).join("")}</div>
+  ${lista.length?lista.map(p=>{const z=String(p.whatsapp).replace(/\D/g,"");const zap="https://wa.me/"+(z.startsWith("55")?z:"55"+z);
+  return`<div class="card"><div>
+    <h3>${esc(p.nome)} ${p.negocio?`<span class="mu">· ${esc(p.negocio)}</span>`:""} <span class="st ${p.status==="novo"?"novo":""}">${esc(p.status)}</span></h3>
+    <div class="mu">${new Date(p.criado_em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})} · ${esc(p.cidade)}</div>
+    <div><a href="${zap}" target="_blank" rel="noopener">${esc(fone(p.whatsapp))}</a>${p.email?` · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}</div>
+    <ul class="itens">${(p.itens||[]).map(i=>`<li>${+i.qtd||0}x ${esc(i.nome)} <span class="mu">(a partir de ${brl(i.preco_base)})</span></li>`).join("")}</ul>
+    ${p.obs?`<div class="mu" style="margin-top:6px">Obs.: ${esc(p.obs)}</div>`:""}
+  </div><div class="acoes"><b>${brl(p.total_estimado)}</b>
+    <select data-id="${p.id}" aria-label="Situação">${ST.map(s=>`<option ${s===p.status?"selected":""}>${s}</option>`).join("")}</select>
+    <a class="btn ac" href="${zap}" target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>`}).join(""):`<div class="msg mu">Nenhum pedido aqui ainda.</div>`}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;render()}});
+document.addEventListener("change",async e=>{const s=e.target.closest("select[data-id]");if(!s)return;
+  const {error}=await sb.from("pedidos_site").update({status:s.value}).eq("id",s.dataset.id);
+  if(error){alert("Não consegui salvar: "+error.message);return}
+  todos.find(p=>p.id==s.dataset.id).status=s.value;render()});
+document.getElementById("csv").onclick=()=>{
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const linhas=[["Data","Nome","WhatsApp","E-mail","Negócio","Cidade/endereço","Itens","Total estimado","Situação","Obs."].map(q).join(";")]
+   .concat(todos.map(p=>[new Date(p.criado_em).toLocaleString("pt-BR"),p.nome,fone(p.whatsapp),p.email,p.negocio,p.cidade,(p.itens||[]).map(i=>`${i.qtd}x ${i.nome}`).join(" | "),String(p.total_estimado??"").replace(".",","),p.status,p.obs].map(q).join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+linhas.join("\n")],{type:"text/csv"}));a.download="pedidos-site-encosta.csv";a.click();
+};
+(async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){location.href="index.html";return}
+  const {data:perfil}=await sb.from("perfis").select("is_admin").eq("id",session.user.id).single();
+  if(!perfil||!perfil.is_admin){document.getElementById("corpo").innerHTML=`<div class="msg">Esta página é só do administrador.</div>`;return}
+  const {data,error}=await sb.from("pedidos_site").select("*").order("criado_em",{ascending:false}).limit(1000);
+  if(error){document.getElementById("corpo").innerHTML=`<div class="msg">Erro ao carregar: ${esc(error.message)}</div>`;return}
+  todos=data;render();
+})();
+</script>
+</body>
+</html>
