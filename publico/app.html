@@ -447,7 +447,7 @@ function vFinanceiro(){
 function vEstoque(){
   const q=U.stockQ.trim().toLowerCase();
   const ps=PRODS.filter(p=>p.id!=="avulso"&&(!q||p.name.toLowerCase().includes(q)));
-  return`<h1>Estoque</h1><p class="sub">Informe quantas placas tem de cada modelo. Por enquanto as vendas não descontam do estoque: o disponível é o número que você colocou.</p>
+  return`<h1>Estoque</h1><p class="sub">Informe quantas placas você tem de cada modelo. Cada venda paga desconta do estoque sozinha, e o painel avisa quando algum modelo chega no mínimo.</p>
   <div class="row" style="margin-bottom:14px"><div class="grow" style="min-width:200px"><input id="stockQ" type="search" placeholder="Buscar modelo" value="${esc(U.stockQ)}" data-in="stockQ" aria-label="Buscar modelo"></div></div>
   <div class="card scroll"><table><thead><tr><th>Modelo</th><th class="r">Comprei (total)</th><th class="r">Vendidas</th><th class="r">Disponível</th><th class="r">Mínimo</th><th>Situação</th></tr></thead><tbody>${ps.map(p=>{
     const s=S.stock[p.id]||{},tracked=s.bought!=null,v=sold(p.id),av=(s.bought||0)-v,min=s.min||0;
